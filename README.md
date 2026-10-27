@@ -1,0 +1,89 @@
+<p align="center"><img src="docs/icon.png" width="96" alt="Portal icon"></p>
+
+<h1 align="center">Portal</h1>
+<p align="center"><b>Tu biblioteca privada, en tu propio servidor.</b><br>
+<i>Your private library — books, music and video — on a server you own.</i></p>
+
+---
+
+Portal is a Flutter app (Android, iOS-ready) that connects to a **self-hosted
+server** on your home network or VPN. Nothing goes to the cloud: your books,
+music and videos stay on your machine and the app streams or downloads them.
+
+> The server is a separate project and is **not included** in this repository.
+> Portal talks to it over a small HTTP/JSON API (`/library`, `/books`,
+> `/media`, `/profile`, …) using a token obtained with a one-time pairing code.
+
+## Features
+
+**Libros / Books**
+- Library with covers, shelves (reading / pending / finished / abandoned), series
+- Immersive reader: themes, fonts, sizes, volume-key paging, text-to-speech
+- Offline reading: download chapters to the phone
+- Bookmarks, per-book glossary, reading statistics and yearly summary
+- Upload your own books from the phone
+
+**Música / Music**
+- Songs, albums and artists, with search, filter and an A–Z index
+- Playlists and *Me gusta* (likes), synced with the server
+- Full player: seek bar, shuffle, repeat (off / list / one), queue, background
+  playback with lock-screen controls
+- Download songs for offline listening
+
+**Videos**
+- Movies and series with seasons, resume where you left off
+- Hardware-accelerated player with subtitles and audio tracks
+
+**More**
+- Lock screen with section picker (Books / Videos / Music)
+- Glass-style dark theme whose accent color follows your background photo
+- Read-only server file browser and server status (CPU, memory, disk)
+
+## Screenshots
+
+Add store/README screenshots to `docs/screenshots/` using **demo content you
+own or that is in the public domain** (no commercial covers, posters or album
+art), and with no real server address visible.
+
+## Build
+
+Requirements: Flutter 3.38+ (Dart 3.10+), Android SDK; Xcode for iOS.
+
+```bash
+flutter pub get
+flutter test
+flutter run                       # debug on a device/emulator
+flutter build apk --release       # Android APK
+flutter build appbundle --release # Android App Bundle (Google Play)
+flutter build ipa --release       # iOS (on macOS)
+```
+
+### Release signing (Android)
+
+Create `android/key.properties` (it is git-ignored):
+
+```properties
+storeFile=/absolute/path/to/upload-keystore.jks
+storePassword=…
+keyAlias=upload
+keyPassword=…
+```
+
+Without it, release builds are signed with the debug key (testing only).
+
+### Optional build flags
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--dart-define=SELF_UPDATE=true` | off | Let the app download new APKs from your server. **Keep it off for store builds** (Google Play and the App Store don't allow self-updating apps). |
+
+## Store checklist
+
+- Application id / bundle id: `io.github.wzuri07.portal` — change it if you publish under another account.
+- Privacy policy: [`PRIVACY.md`](PRIVACY.md) (host it at a public URL for the store listing).
+- Reviewers need a reachable demo server and a pairing code.
+- Cleartext HTTP is allowed because self-hosted servers often use `http://` on a LAN/VPN. Prefer HTTPS when you can.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE). Third-party components: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

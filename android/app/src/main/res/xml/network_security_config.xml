@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Portal se conecta a un servidor que tú alojas (red local o VPN), que a menudo
+     usa http://. Se permite texto plano; si tu servidor tiene HTTPS, úsalo. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
