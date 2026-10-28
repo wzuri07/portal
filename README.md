@@ -14,6 +14,17 @@ music and videos stay on your machine and the app streams or downloads them.
 > Portal talks to it over a small HTTP/JSON API (`/library`, `/books`,
 > `/media`, `/profile`, …) using a token obtained with a one-time pairing code.
 
+## Pruébala sin instalar nada / Try it in your browser
+
+**▶ [Abrir la demo web](https://wzuri07.github.io/portal/)** — no pairing, no server needed.
+
+La demo es la versión web de Portal con datos de ejemplo: clásicos de dominio
+público en la biblioteca, música y videos generados para la demo, playlists,
+lector, buscador y ajustes. Los cambios que hagas solo viven en tu navegador.
+
+*The demo is Portal's web version running with sample data (public-domain
+books, original generated music and video). Nothing you do leaves your browser.*
+
 ## Features
 
 **Libros / Books**
