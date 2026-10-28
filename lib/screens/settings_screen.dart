@@ -10,7 +10,6 @@ import 'bookmarks_screen.dart';
 import 'offline_screen.dart';
 import 'server_screen.dart';
 import 'stats_screen.dart';
-import 'downloads_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -118,18 +117,10 @@ class SettingsScreen extends StatelessWidget {
           margin: EdgeInsets.zero,
           child: Column(
             children: [
-              ListTile(
-                leading: const Icon(LucideIcons.download),
-                title: const Text('Descargas'),
-                subtitle: const Text('Cola e historial de descargas'),
-                trailing: const Icon(LucideIcons.chevronRight),
-                onTap: () => Navigator.push(context, DownloadsScreen.route()),
-              ),
               if (Updater.enabled) ...[
-                const Divider(height: 1),
                 const _UpdateTile(),
+                const Divider(height: 1),
               ],
-              const Divider(height: 1),
               AboutListTile(
                 icon: const Icon(LucideIcons.info),
                 applicationName: 'Portal',
