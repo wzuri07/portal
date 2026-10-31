@@ -4,6 +4,21 @@
 <p align="center"><b>Tu biblioteca privada, en tu propio servidor.</b><br>
 <i>Your private library — books, music and video — on a server you own.</i></p>
 
+<p align="center">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.38-02569B?logo=flutter&logoColor=white">
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Web-informational">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green">
+</p>
+
+<p align="center"><b><a href="https://wzuri07.github.io/portal/">▶ Live demo</a></b></p>
+
+<p align="center">
+  <img src="docs/screenshots/home.jpg" width="200" alt="Home screen">
+  <img src="docs/screenshots/library.jpg" width="200" alt="Library">
+  <img src="docs/screenshots/music.jpg" width="200" alt="Music">
+  <img src="docs/screenshots/videos.jpg" width="200" alt="Videos">
+</p>
+
 ---
 
 Portal is a Flutter app (Android, iOS-ready) that connects to a **self-hosted
@@ -49,12 +64,6 @@ books, original generated music and video). Nothing you do leaves your browser.*
 - Lock screen with section picker (Books / Videos / Music)
 - Glass-style dark theme whose accent color follows your background photo
 - Read-only server file browser and server status (CPU, memory, disk)
-
-## Screenshots
-
-Add store/README screenshots to `docs/screenshots/` using **demo content you
-own or that is in the public domain** (no commercial covers, posters or album
-art), and with no real server address visible.
 
 ## Build
 
