@@ -28,7 +28,7 @@ docker run -d --name portal -p 8000:8000 -v "$PWD/data:/data" ghcr.io/wzuri07/po
 Cada dispositivo necesita un código de 6 dígitos (dura 5 minutos y sirve una vez):
 
 ```bash
-docker compose exec portal python -m api.cli pair
+docker compose exec portal portal-cli pair
 ```
 
 En la app Portal escribe la dirección del servidor (`http://<ip>:8000`) y el código.
@@ -36,8 +36,8 @@ En la app Portal escribe la dirección del servidor (`http://<ip>:8000`) y el c�
 Otros comandos:
 
 ```bash
-docker compose exec portal python -m api.cli devices      # dispositivos vinculados
-docker compose exec portal python -m api.cli revoke ID    # quitarle el acceso a uno
+docker compose exec portal portal-cli devices      # dispositivos vinculados
+docker compose exec portal portal-cli revoke ID    # quitarle el acceso a uno
 ```
 
 ## Dónde van tus archivos
@@ -111,7 +111,7 @@ bash scripts/smoke_test.sh http://localhost:8000  # prueba el de Docker
 
 ```bash
 cd server && docker compose up -d --build
-docker compose exec portal python -m api.cli pair   # 6-digit pairing code
+docker compose exec portal portal-cli pair   # 6-digit pairing code
 ```
 
 Put music and videos in `data/media/`, upload books from the app or the web

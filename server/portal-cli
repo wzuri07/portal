@@ -1,0 +1,8 @@
+#!/bin/sh
+# Comandos del servidor (pair, devices, revoke) como el usuario "portal",
+# para no dejar archivos de la base de datos con dueño root.
+cd /app
+if [ "$(id -u)" = "0" ]; then
+  exec setpriv --reuid=portal --regid=portal --init-groups python -m api.cli "$@"
+fi
+exec python -m api.cli "$@"

@@ -13,7 +13,7 @@ if [ -z "${1:-}" ]; then
   PAIR="$PY -m api.cli pair"
 else
   B=$1
-  PAIR=${PAIR_CMD:-"docker compose exec -T portal python -m api.cli pair"}
+  PAIR=${PAIR_CMD:-"docker compose exec -T portal portal-cli pair"}
 fi
 for i in $(seq 1 30); do curl -fs "$B/health" >/dev/null && break; sleep 1; done
 curl -fs "$B/health"; echo

@@ -35,7 +35,7 @@ music and videos stay on your machine and the app streams or downloads them.
 git clone https://github.com/wzuri07/portal.git
 cd portal/server
 docker compose up -d --build
-docker compose exec portal python -m api.cli pair   # código de 6 dígitos
+docker compose exec portal portal-cli pair   # código de 6 dígitos
 ```
 
 **2. App** — descarga `Portal-vX.Y.Z.apk` de
