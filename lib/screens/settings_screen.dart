@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../edition.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../update/updater.dart';
@@ -117,6 +118,16 @@ class SettingsScreen extends StatelessWidget {
           margin: EdgeInsets.zero,
           child: Column(
             children: [
+              for (final s in Extensions.settings) ...[
+                ListTile(
+                  leading: Icon(s.icon),
+                  title: Text(s.title),
+                  subtitle: s.subtitle == null ? null : Text(s.subtitle!),
+                  trailing: const Icon(LucideIcons.chevronRight),
+                  onTap: () => s.onTap(context),
+                ),
+                const Divider(height: 1),
+              ],
               if (Updater.enabled) ...[
                 const _UpdateTile(),
                 const Divider(height: 1),

@@ -200,12 +200,18 @@ class ApiClient {
     await _storage.delete(key: 'device_id');
   }
 
-  static String _normalizeBase(String host) {
-    var h = host.trim().replaceFirst(RegExp(r'^https?://'), '');
+  /// "192.168.1.20" → "http://192.168.1.20:8000" (puerto 8000 por defecto).
+  /// Con "https://" se respeta (proxy con TLS o `tailscale serve`) y, sin
+  /// puerto, se usa el 443 estándar.
+  static String normalizeBase(String host) {
+    final raw = host.trim();
+    final https = raw.toLowerCase().startsWith('https://');
+    var h = raw.replaceFirst(RegExp(r'^https?://', caseSensitive: false), '');
     h = h.replaceAll(RegExp(r'/+$'), '');
     if (!RegExp(r'^[A-Za-z0-9.\-]+(:\d{1,5})?$').hasMatch(h)) {
       throw ApiException('La dirección del servidor no es válida');
     }
+    if (https) return 'https://$h';
     if (!h.contains(':')) h = '$h:8000';
     return 'http://$h';
   }
@@ -304,7 +310,7 @@ class ApiClient {
       (d as List).cast<Map<String, dynamic>>();
 
   Future<void> pair(String host, String code, String deviceName) async {
-    final base = _normalizeBase(host);
+    final base = normalizeBase(host);
     final res = await _request(
       'POST',
       '/auth/pair',

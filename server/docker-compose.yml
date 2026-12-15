@@ -1,10 +1,11 @@
 services:
   portal:
     build: .
+    image: ghcr.io/wzuri07/portal-server:latest
     container_name: portal
     restart: unless-stopped
     ports:
-      # Cambia a "127.0.0.1:8000:8000" si solo lo vas a usar detrás de una VPN o un proxy.
+      # Cambia a "127.0.0.1:8000:8000" si solo entras por HTTPS (Caddy) o una VPN.
       - "8000:8000"
     volumes:
       # Libros, música, videos, base de datos y claves del servidor.
@@ -12,3 +13,23 @@ services:
     env_file:
       - path: .env
         required: false
+
+  # HTTPS opcional:  PORTAL_DOMAIN=portal.tudominio.com docker compose --profile https up -d
+  caddy:
+    image: caddy:2
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on: [portal]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PORTAL_DOMAIN: ${PORTAL_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  caddy-data:
+  caddy-config:

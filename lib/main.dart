@@ -3,6 +3,8 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:provider/provider.dart';
 
+import 'edition.dart';
+import 'extensions/register.dart';
 import 'screens/home_screen.dart';
 import 'screens/pair_screen.dart';
 import 'state/app_state.dart';
@@ -13,8 +15,9 @@ Future<void> main() async {
   // Videos: motor mpv. Música: sigue sonando en segundo plano con controles
   // en la notificación y la pantalla de bloqueo.
   MediaKit.ensureInitialized();
+  registerExtensions();
   await JustAudioBackground.init(
-    androidNotificationChannelId: 'io.github.wzuri07.portal.musica',
+    androidNotificationChannelId: '${Edition.appId}.musica',
     androidNotificationChannelName: 'Música',
     androidNotificationOngoing: true,
   );

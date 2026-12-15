@@ -24,7 +24,7 @@ import java.util.Locale
  */
 class MainActivity : AudioServiceActivity() {
     private val channelName = "biblioteca/update"
-    private val statusAction = "io.github.wzuri07.portal.INSTALL_STATUS"
+    private val statusAction by lazy { "$packageName.INSTALL_STATUS" }
     private var channel: MethodChannel? = null
 
     // Lector: pantalla encendida y teclas de volumen para pasar página.

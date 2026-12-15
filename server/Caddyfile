@@ -1,0 +1,7 @@
+# HTTPS automático con Caddy (perfil "https" de docker-compose.yml).
+# PORTAL_DOMAIN debe ser un dominio que apunte a este servidor, con los
+# puertos 80 y 443 abiertos: Caddy pide y renueva el certificado solo.
+{$PORTAL_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy portal:8000
+}

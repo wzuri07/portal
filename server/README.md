@@ -17,7 +17,8 @@ docker compose up -d --build
 
 Abre `http://<ip-del-servidor>:8000/web/` en el navegador.
 
-También puedes usar la imagen ya compilada, sin clonar nada:
+También puedes usar la imagen ya compilada (`docker compose pull && docker compose up -d`)
+o, sin clonar nada:
 
 ```bash
 docker run -d --name portal -p 8000:8000 -v "$PWD/data:/data" ghcr.io/wzuri07/portal-server:latest
@@ -65,12 +66,35 @@ Los archivos de audio en cualquier otra carpeta también cuentan como música:
 el servidor lee título, artista y álbum de sus etiquetas y, en segundo plano,
 completa los datos que falten con el catálogo público de iTunes.
 
-## Acceso desde fuera de casa
+## Acceso desde fuera de casa (y HTTPS)
 
-El servidor no trae HTTPS ni está pensado para abrirse directo a Internet.
-La forma más sencilla y segura es una VPN como [Tailscale](https://tailscale.com):
-instálala en el servidor y en el teléfono, y usa la IP que te da Tailscale.
-Si prefieres HTTPS, pon delante un proxy (Caddy, `tailscale serve`, nginx).
+No abras el puerto 8000 directo a Internet. Tres opciones, de la más fácil a la más técnica:
+
+**1. Tailscale (recomendado).** Instálalo en el servidor y en el teléfono y
+usa la IP que te da (`100.x.x.x`). Todo el tráfico va cifrado dentro de la VPN.
+
+**2. Tailscale + HTTPS con certificado real.** En el servidor:
+
+```bash
+sudo tailscale serve --bg 8000
+```
+
+y en la app escribe `https://<nombre-del-equipo>.<tu-tailnet>.ts.net`
+(activa *HTTPS Certificates* en la consola de Tailscale la primera vez).
+
+**3. Dominio propio + Caddy.** Si tienes un dominio que apunta a tu servidor
+y los puertos 80/443 abiertos:
+
+```bash
+echo "PORTAL_DOMAIN=portal.tudominio.com" >> .env
+docker compose --profile https up -d
+```
+
+Caddy pide y renueva el certificado solo. En la app escribe
+`https://portal.tudominio.com`. Cuando uses HTTPS, cambia el puerto de
+`portal` en `docker-compose.yml` a `"127.0.0.1:8000:8000"`.
+
+La app acepta `http://` y `https://`; sin esquema usa `http://` y el puerto 8000.
 
 ## Sin Docker
 
@@ -97,6 +121,7 @@ Copia `.env.example` como `.env` para activar:
 ```bash
 bash scripts/smoke_test.sh                        # arranca un servidor temporal
 bash scripts/smoke_test.sh http://localhost:8000  # prueba el de Docker
+pip install -r requirements-dev.txt && pytest     # pruebas automáticas
 ```
 
 ## Seguridad

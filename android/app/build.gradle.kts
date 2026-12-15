@@ -23,7 +23,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.wzuri07.portal"
+        // Una versión propia puede cambiarlo con appId=... en android/gradle.properties.
+        applicationId = (project.findProperty("appId") as String?) ?: "io.github.wzuri07.portal"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

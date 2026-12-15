@@ -1,7 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- Instalar actualizaciones descargadas del servidor (pide permiso al usuario) -->
+    <!-- Para actualizar desde tu servidor (SELF_UPDATE=true) añade aquí:
+         <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/> -->
     <!-- Música en segundo plano con controles en la notificación (just_audio_background) -->
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>

@@ -67,6 +67,35 @@ lector, buscador y ajustes. Los cambios que hagas solo viven en tu navegador.
 *The demo is Portal's web version running with sample data (public-domain
 books, original generated music and video). Nothing you do leaves your browser.*
 
+## Arquitectura / Architecture
+
+```mermaid
+flowchart LR
+  subgraph Teléfono
+    APP["App Portal<br/>(Flutter)"]
+    OFF[("Copia sin conexión<br/>libros y canciones")]
+  end
+  WEB["Navegador<br/>/web/"]
+  subgraph Servidor["Tu servidor (Docker)"]
+    API["API FastAPI<br/>token por dispositivo"]
+    DB[("SQLite")]
+    FILES[("data/<br/>library · media")]
+    SCAN["Escáner de media<br/>+ datos de canciones"]
+  end
+  APP -- "HTTP(S) por LAN o VPN" --> API
+  WEB --> API
+  APP <--> OFF
+  API --> DB
+  API --> FILES
+  SCAN --> FILES
+  SCAN -. "iTunes Search" .-> NET(("Internet"))
+```
+
+- **Vincular:** el servidor genera un código de 6 dígitos (5 min, un solo uso); la app lo cambia por un token propio que se puede revocar.
+- **Libros:** el servidor guarda los capítulos en texto; la app los lee en línea o los descarga para leer sin conexión.
+- **Música y videos:** se transmiten tal cual desde `data/media` (con saltos de posición); el escáner los detecta solo.
+- Diagrama detallado del código: [GitDiagram](https://gitdiagram.com/wzuri07/portal).
+
 ## Features
 
 **Libros / Books**
@@ -141,7 +170,21 @@ Actions*: `ANDROID_KEYSTORE_BASE64` (el `.jks` en base64),
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `--dart-define=SELF_UPDATE=true` | off | Let the app download new APKs from your server. **Keep it off for store builds** (Google Play and the App Store don't allow self-updating apps). |
+| `--dart-define=SELF_UPDATE=true` | off | Let the app download new APKs from your server (publish them with `POST /app/publish`). Also add `REQUEST_INSTALL_PACKAGES` to `AndroidManifest.xml` (see the comment there). **Keep it off for store builds** (Google Play and the App Store don't allow self-updating apps). |
+| `--dart-define=DEFAULT_HOST=192.168.1.20` | empty | Server address pre-filled on the pairing screen. |
+| `--dart-define=DEVICE_NAME="My phone"` | `Mi teléfono` | Device name pre-filled on the pairing screen. |
+| `--dart-define=APP_ID=…` + `appId=…` in `android/gradle.properties` | `io.github.wzuri07.portal` | Build under another application id. |
+
+### Tu propia versión / Your own build
+
+Para añadir pantallas sin tocar el código común, reemplaza
+`lib/extensions/register.dart` en tu copia y registra pestañas
+(`Extensions.tabs`) o entradas de Ajustes (`Extensions.settings`), definidas
+en `lib/edition.dart`. La versión pública no registra nada.
+
+*To add screens without forking the shared code, replace
+`lib/extensions/register.dart` in your copy and register extra tabs or
+settings entries (see `lib/edition.dart`).*
 
 ## Store checklist
 

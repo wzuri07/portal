@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../api/api_client.dart';
+import '../edition.dart';
 import '../media/music_screens.dart';
 import '../media/videos_screens.dart';
 import '../state/app_state.dart';
@@ -26,6 +27,13 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
+
+  /// Pestañas: Biblioteca, [extras], Perfil, Archivos, Ajustes.
+  static int get _filesTab => 2 + Extensions.tabs.length;
+  bool get _showPhoto {
+    final i = _tab - 1;
+    return i < 0 || i >= Extensions.tabs.length || Extensions.tabs[i].showPhoto;
+  }
   int _libraryVersion = 0;
   bool _locked = true;
   late final AppLifecycleListener _lifecycle;
@@ -119,9 +127,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 // Atrás: de cualquier pestaña a Biblioteca, y de Biblioteca al
                 // selector Libros / Videos / Música (igual que Videos y Música).
                 // Archivos maneja su propio Atrás (subir de carpeta).
-                canPop: _tab == 2,
+                canPop: _tab == _filesTab,
                 onPopInvokedWithResult: (didPop, _) {
-                  if (didPop || _tab == 2) return;
+                  if (didPop || _tab == _filesTab) return;
                   setState(() {
                     if (_tab != 0) {
                       _tab = 0;
@@ -132,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   });
                 },
                 child: _Backdrop(
-                  photo: true,
+                  photo: _showPhoto,
                   imagePath: appState.backgroundPhotoPath,
                   child: SafeArea(
                     child: Column(
@@ -203,8 +211,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 version: _libraryVersion,
                                 onExit: () => setState(() => _locked = true),
                               ),
+                              for (final t in Extensions.tabs) Builder(builder: t.builder),
                               const ProfileScreen(),
-                              FilesScreen(active: _tab == 2),
+                              FilesScreen(active: _tab == _filesTab),
                               const SettingsScreen(),
                             ],
                           ),
@@ -223,23 +232,29 @@ class _HomeScreenState extends State<HomeScreen> {
                 _tab = i;
                 if (i == 0) _libraryVersion++;
               }),
-              destinations: const [
-                NavigationDestination(
+              destinations: [
+                const NavigationDestination(
                   icon: Icon(LucideIcons.bookOpen),
                   selectedIcon: Icon(LucideIcons.bookOpen),
                   label: 'Biblioteca',
                 ),
-                NavigationDestination(
+                for (final t in Extensions.tabs)
+                  NavigationDestination(
+                    icon: Icon(t.icon),
+                    selectedIcon: Icon(t.icon),
+                    label: t.label,
+                  ),
+                const NavigationDestination(
                   icon: Icon(LucideIcons.user),
                   selectedIcon: Icon(LucideIcons.user),
                   label: 'Perfil',
                 ),
-                NavigationDestination(
+                const NavigationDestination(
                   icon: Icon(LucideIcons.folderOpen),
                   selectedIcon: Icon(LucideIcons.folderOpen),
                   label: 'Archivos',
                 ),
-                NavigationDestination(
+                const NavigationDestination(
                   icon: Icon(LucideIcons.slidersHorizontal),
                   selectedIcon: Icon(LucideIcons.slidersHorizontal),
                   label: 'Ajustes',

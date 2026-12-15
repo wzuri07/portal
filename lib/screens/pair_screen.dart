@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../api/api_client.dart';
+import '../edition.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 
@@ -16,7 +17,7 @@ class PairScreen extends StatefulWidget {
 class _PairScreenState extends State<PairScreen> {
   final _host = TextEditingController();
   final _code = TextEditingController();
-  final _name = TextEditingController(text: 'Mi teléfono');
+  final _name = TextEditingController(text: Edition.deviceName);
   bool _busy = false;
   String? _error;
 
@@ -26,7 +27,7 @@ class _PairScreenState extends State<PairScreen> {
     final base = context.read<AppState>().api.baseUrl;
     _host.text = base != null
         ? base.replaceFirst('http://', '')
-        : '';
+        : Edition.defaultHost;
   }
 
   @override
@@ -50,7 +51,7 @@ class _PairScreenState extends State<PairScreen> {
       await context.read<AppState>().pair(
         _host.text,
         _code.text,
-        _name.text.trim().isEmpty ? 'Mi teléfono' : _name.text,
+        _name.text.trim().isEmpty ? Edition.deviceName : _name.text,
       );
     } on ApiException catch (e) {
       if (!mounted) return;
