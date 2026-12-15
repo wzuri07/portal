@@ -1,0 +1,14 @@
+services:
+  portal:
+    build: .
+    container_name: portal
+    restart: unless-stopped
+    ports:
+      # Cambia a "127.0.0.1:8000:8000" si solo lo vas a usar detrás de una VPN o un proxy.
+      - "8000:8000"
+    volumes:
+      # Libros, música, videos, base de datos y claves del servidor.
+      - ./data:/data
+    env_file:
+      - path: .env
+        required: false

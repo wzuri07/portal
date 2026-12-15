@@ -5,9 +5,11 @@
 <i>Your private library — books, music and video — on a server you own.</i></p>
 
 <p align="center">
-  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.38-02569B?logo=flutter&logoColor=white">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white">
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Web-informational">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green">
+  <a href="https://github.com/wzuri07/portal/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/wzuri07/portal/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/wzuri07/portal/releases/latest"><img alt="Latest APK" src="https://img.shields.io/github/v/release/wzuri07/portal?label=APK"></a>
 </p>
 
 <p align="center"><b><a href="https://wzuri07.github.io/portal/">▶ Live demo</a></b></p>
@@ -25,9 +27,34 @@ Portal is a Flutter app (Android, iOS-ready) that connects to a **self-hosted
 server** on your home network or VPN. Nothing goes to the cloud: your books,
 music and videos stay on your machine and the app streams or downloads them.
 
-> The server is a separate project and is **not included** in this repository.
-> Portal talks to it over a small HTTP/JSON API (`/library`, `/books`,
-> `/media`, `/profile`, …) using a token obtained with a one-time pairing code.
+## Empezar / Quick start
+
+**1. Servidor / Server** — en cualquier PC o laptop con Docker:
+
+```bash
+git clone https://github.com/wzuri07/portal.git
+cd portal/server
+docker compose up -d --build
+docker compose exec portal python -m api.cli pair   # código de 6 dígitos
+```
+
+**2. App** — descarga `Portal-vX.Y.Z.apk` de
+[Releases](https://github.com/wzuri07/portal/releases/latest), instálalo y
+escribe la dirección del servidor (`http://<ip>:8000`) y el código.
+
+**3. Web** — abre `http://<ip>:8000/web/` en el navegador.
+
+Guía completa del servidor (carpetas, acceso desde fuera de casa, sin Docker):
+[`server/README.md`](server/README.md).
+
+### Contenido del repositorio / Repository layout
+
+| Carpeta | Qué es |
+|---|---|
+| `lib/`, `android/`, `ios/` | La app Flutter |
+| `server/` | El servidor (FastAPI + SQLite) y la web, con Docker |
+| `docs/` | La demo web de GitHub Pages |
+| `.github/workflows/` | Pruebas y compilación automáticas |
 
 ## Pruébala sin instalar nada / Try it in your browser
 
@@ -67,7 +94,7 @@ books, original generated music and video). Nothing you do leaves your browser.*
 
 ## Build
 
-Requirements: Flutter 3.38+ (Dart 3.10+), Android SDK; Xcode for iOS.
+Requirements: Flutter 3.47 (the version CI uses), Android SDK; Xcode for iOS.
 
 ```bash
 flutter pub get
@@ -90,6 +117,25 @@ keyPassword=…
 ```
 
 Without it, release builds are signed with the debug key (testing only).
+
+## Automatización / CI and releases
+
+- **Cada push a `main`** ([`ci.yml`](.github/workflows/ci.yml)): `flutter analyze`,
+  `flutter test`, compila el APK (queda como *artifact* 14 días), y prueba el
+  servidor con Python y con Docker.
+- **Cada etiqueta `v*`** ([`release.yml`](.github/workflows/release.yml)): crea
+  una *Release* con `Portal-vX.Y.Z.apk` + `SHA256SUMS.txt` y publica la imagen
+  `ghcr.io/wzuri07/portal-server`.
+
+```bash
+# sube la versión en pubspec.yaml y luego:
+git tag v1.0.1 && git push origin v1.0.1
+```
+
+Para que las releases salgan firmadas con tu clave (y se puedan instalar unas
+encima de otras), guarda estos secretos en *Settings → Secrets and variables →
+Actions*: `ANDROID_KEYSTORE_BASE64` (el `.jks` en base64),
+`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` y `ANDROID_KEY_PASSWORD`.
 
 ### Optional build flags
 
